@@ -166,7 +166,7 @@
 
     const music=document.getElementById("bgMusic");
     document.getElementById("musicButton").addEventListener("click",()=>{
-      if(music.paused){music.play().catch(()=>alert("Tambahkan file musik.mp3 ke folder assets terlebih dahulu."));}
+      if(music.paused){music.play().catch(err=>alert("Gagal memutar musik: "+err.name+" - "+err.message));}
       else{music.pause();}
     });
 
