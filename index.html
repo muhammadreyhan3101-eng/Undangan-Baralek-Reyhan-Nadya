@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f2e9">
+  <title>Undangan Pernikahan | Nama Mempelai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--cream:#f7f2e9;--paper:#fffdf8;--gold:#a9854d;--ink:#38352f;--muted:#777064;--line:#e7ddcc}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Montserrat,Arial,sans-serif;line-height:1.7}
+    button,input,textarea,select{font:inherit}
+    .cover{min-height:100svh;display:grid;place-items:center;padding:28px 18px;text-align:center;background:linear-gradient(#342d2755,#342d2766),url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85') center/cover;color:#fff}
+    .cover-card{width:min(100%,520px);padding:54px 25px;border:1px solid #ffffffa8;background:#fffdf81c;backdrop-filter:blur(4px)}
+    .eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:.68rem}
+    h1,h2,h3,.names{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
+    .names{font-size:clamp(3.3rem,12vw,5.8rem);line-height:.95;margin:24px 0}
+    .amp{color:#e4c997;font-style:italic}
+    .cover p{font-size:.82rem;letter-spacing:.08em}
+    .btn{display:inline-block;border:1px solid var(--gold);background:var(--gold);color:white;padding:12px 24px;text-decoration:none;cursor:pointer;letter-spacing:.08em;font-size:.72rem;text-transform:uppercase;transition:.2s}
+    .btn:hover{background:#80643a}.btn.light{background:transparent;border-color:#fff;color:#fff;margin-top:18px}
+    .section{padding:76px 20px;text-align:center}.inner{max-width:850px;margin:auto}
+    .kicker{color:var(--gold);letter-spacing:.25em;text-transform:uppercase;font-size:.66rem}
+    h2{font-size:clamp(2.3rem,7vw,3.5rem);line-height:1.05;margin:12px 0 20px}
+    .intro{max-width:620px;margin:0 auto;color:var(--muted);font-size:.9rem}
+    .ornament{color:var(--gold);font-size:1.5rem;margin:18px}
+    .couple{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:center;margin-top:38px}
+    .person img{width:min(100%,230px);aspect-ratio:4/5;object-fit:cover;border-radius:140px 140px 8px 8px;border:5px solid var(--paper);box-shadow:0 10px 30px #5b493018}
+    .person h3{font-size:2rem;margin:12px 0 0}.person p{font-size:.78rem;color:var(--muted);margin:4px}
+    .and{font-family:"Cormorant Garamond";font-size:3rem;color:var(--gold)}
+    .countdown{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:30px 0}
+    .time{background:var(--paper);border:1px solid var(--line);min-width:82px;padding:15px 10px}
+    .time strong{display:block;font:2rem "Cormorant Garamond";color:var(--gold)}.time span{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase}
+    .events{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:35px}
+    .event{background:var(--paper);border:1px solid var(--line);padding:30px 20px}
+    .event h3{font-size:2rem;margin:8px}.event p{font-size:.82rem;color:var(--muted)}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+    .gallery img{width:100%;height:260px;object-fit:cover}
+    .mapbox{background:var(--paper);border:1px solid var(--line);padding:30px;margin-top:28px}
+    .formbox{max-width:620px;margin:30px auto 0;text-align:left;background:var(--paper);border:1px solid var(--line);padding:26px}
+    label{display:block;font-size:.75rem;margin:12px 0 5px;color:var(--muted)}
+    input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);background:#fffdfb;color:var(--ink);outline-color:var(--gold)}
+    textarea{min-height:100px;resize:vertical}
+    .formbox .btn{margin-top:16px}
+    footer{padding:35px 20px;text-align:center;background:#eae1d2;color:var(--muted);font-size:.75rem}
+    .music{position:fixed;right:16px;bottom:16px;z-index:5;border:0;border-radius:50%;width:48px;height:48px;background:var(--gold);color:white;box-shadow:0 4px 18px #0002;cursor:pointer}
+    @media(max-width:620px){.couple{grid-template-columns:1fr;gap:10px}.and{font-size:2rem}.person img{width:180px}.events{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.gallery img{height:190px}.section{padding:60px 17px}}
+  </style>
+</head>
+<body>
+  <header class="cover" id="home">
+    <div class="cover-card">
+      <div class="eyebrow">The Wedding Of</div>
+      <div class="names">Reyhan <span class="amp">&</span><br>Nadya</div>
+      <p>31 Januari 2027 · PADANG</p>
+      <p>Kepada Yth. Bapak/Ibu/Saudara/i</p>
+      <button class="btn light" onclick="openInvitation()">Buka Undangan</button>
+    </div>
+  </header>
+
+  <main id="invitation" hidden>
+    <section class="section">
+      <div class="inner">
+        <div class="kicker">Assalamu'alaikum Warahmatullahi Wabarakatuh</div>
+        <div class="ornament">❦</div>
+        <p class="intro">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami. Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.</p>
+        <div class="couple">
+          <div class="person">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85" alt="Foto mempelai wanita">
+            <h3>Nadya Rema Putri</h3><p>Putri dari Bapak Darmansyah & Ibu Reni Gesmini</p>
+          </div>
+          <div class="and">&</div>
+          <div class="person">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=85" alt="Foto mempelai pria">
+            <h3>Muhammad Reyhan</h3><p>Putra dari Bapak Junaidi & Ibu Afriyeni</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:#eee6d9">
+      <div class="inner">
+        <div class="kicker">Save The Date</div><h2>Menuju Hari Bahagia</h2>
+        <div class="countdown" id="countdown">
+          <div class="time"><strong id="days">00</strong><span>Hari</span></div>
+          <div class="time"><strong id="hours">00</strong><span>Jam</span></div>
+          <div class="time"><strong id="minutes">00</strong><span>Menit</span></div>
+          <div class="time"><strong id="seconds">00</strong><span>Detik</span></div>
+        </div>
+        <div class="events">
+          <article class="event"><div class="kicker">Akad Nikah</div><h3>30 Januari 2027</h3><p>08.00 WIB – Selesai</p><p> Masjid Syekh Khatib Al Minangkabawi.</p></article>
+          <article class="event"><div class="kicker">Resepsi</div><h3>31 Januari 2027</h3><p>11.00 WIB – Selesai</p><p>Hotel Pangeran.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section"><div class="inner">
+      <div class="kicker">Our Moments</div><h2>Galeri Kenangan</h2>
+      <p class="intro">Ganti foto contoh berikut dengan foto pilihan Anda.</p>
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=85" alt="Galeri 1">
+        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=85" alt="Galeri 2">
+        <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=700&q=85" alt="Galeri 3">
+      </div>
+    </div></section>
+
+    <section class="section" style="background:#eee6d9"><div class="inner">
+      <div class="kicker">Location</div><h2>Tempat Acara</h2>
+      <p class="intro">Hotel Pangeran Padang.</p>
+      <div class="mapbox"><p>Google Maps akan ditautkan setelah alamat acara tersedia.</p><a class="btn" href="https://maps.app.goo.gl/Fn4JcPuBNU6BxNTt9" target="_blank" rel="noopener">Buka Google Maps</a></div>
+    </div></section>
+
+    <section class="section"><div class="inner">
+      <div class="kicker">RSVP</div><h2>Konfirmasi Kehadiran</h2>
+      <p class="intro">Formulir ini masih berupa tampilan awal. Pada tahap berikutnya kita hubungkan ke Google Sheets agar jawaban benar-benar tersimpan.</p>
+      <form class="formbox" id="rsvpForm">
+        <label for="rsvpName">Nama</label><input id="rsvpName" required placeholder="Nama Anda">
+        <label for="attendance">Konfirmasi kehadiran</label><select id="attendance"><option value="Hadir">Hadir</option><option value="Tidak dapat hadir">Tidak dapat hadir</option></select>
+        <label for="guests">Jumlah tamu</label><select id="guests"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+        <button class="btn" type="submit">Kirim RSVP</button>
+      </form>
+    </div></section>
+
+    <section class="section" style="background:#eee6d9"><div class="inner">
+      <div class="kicker">Guest Book</div><h2>Kirim Ucapan & Doa</h2>
+      <p class="intro">Tinggalkan doa dan ucapan terbaik untuk kedua mempelai.</p>
+      <form class="formbox" id="guestForm">
+        <label for="guestName">Nama</label><input id="guestName" required placeholder="Nama Anda">
+        <label for="message">Ucapan dan doa</label><textarea id="message" required placeholder="Tuliskan ucapan Anda..."></textarea>
+        <button class="btn" type="submit">Kirim Ucapan</button>
+      </form>
+    </div></section>
+  </main>
+
+  <footer><div class="ornament">❦</div><p>Terima kasih atas doa dan kehadiran Anda.</p><p>Nama & Pasangan · 2027</p></footer>
+  <audio id="bgMusic" loop preload="none" src="c:\Users\user\Downloads\Urang Minang Baralek Gadang  Randy Chow Feat. Yeyen Zymra  lagu Minang Terbaru 2022.mp3"></audio>
+  <button class="music" id="musicButton" aria-label="Putar musik" hidden>♫</button>
+
+  <script>
+    // GANTI tanggal ini dengan tanggal dan jam akad yang sebenarnya.
+    const weddingDate = new Date("2027-01-20T08:00:00+07:00").getTime();
+
+    function openInvitation(){
+      document.getElementById("invitation").hidden = false;
+      document.getElementById("musicButton").hidden = false;
+      document.getElementById("invitation").scrollIntoView({behavior:"smooth"});
+      const music = document.getElementById("bgMusic");
+      music.play().catch(()=>{});
+    }
+    function updateCountdown(){
+      const distance = weddingDate - Date.now();
+      const values = distance <= 0 ? [0,0,0,0] : [
+        Math.floor(distance/86400000),
+        Math.floor((distance%86400000)/3600000),
+        Math.floor((distance%3600000)/60000),
+        Math.floor((distance%60000)/1000)
+      ];
+      ["days","hours","minutes","seconds"].forEach((id,i)=>{
+        document.getElementById(id).textContent=String(values[i]).padStart(2,"0");
+      });
+    }
+    updateCountdown(); setInterval(updateCountdown,1000);
+
+    const music=document.getElementById("bgMusic");
+    document.getElementById("musicButton").addEventListener("click",()=>{
+      if(music.paused){music.play().catch(()=>alert("Tambahkan file musik.mp3 ke folder assets terlebih dahulu."));}
+      else{music.pause();}
+    });
+
+    // DEMO SAJA: formulir belum menyimpan data ke server/Google Sheets.
+    document.getElementById("rsvpForm").addEventListener("submit",e=>{
+      e.preventDefault(); alert("Tampilan RSVP berhasil diuji. Integrasi penyimpanan akan dibuat pada tahap berikutnya.");
+    });
+    document.getElementById("guestForm").addEventListener("submit",e=>{
+      e.preventDefault(); alert("Tampilan buku tamu berhasil diuji. Integrasi penyimpanan akan dibuat pada tahap berikutnya.");
+    });
+  </script>
+</body>
+</html>
